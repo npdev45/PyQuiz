@@ -99,5 +99,5 @@ if __name__ == "__main__":
     ]
     
     # Create and run the quiz
-    quiz = QuizApp(quiz_questions)
+    quiz = PyQuiz(quiz_questions)
     quiz.run_quiz()
