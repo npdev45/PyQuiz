@@ -1,2 +1,2 @@
 # PyQuiz
-A quiz application that will present the user with a series of multiple-choice questions and provide the user with their score after they finish.
+A quiz application that will present the user with a series of questions and provide the user with his or her score once the quiz is over.
