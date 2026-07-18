@@ -9,7 +9,7 @@ class PyQuiz:
     
     def display_question(self, question_num, question_data):
         """Display a single question and get user's answer."""
-        print(f"\n--- Question {question_num + 1} of {self.total_questions} ---")
+        print(f"\n--- Question {question_num} of {self.total_questions} ---")
         print(question_data['question'])
         
         # Display options
@@ -28,20 +28,26 @@ class PyQuiz:
                 print("Invalid input. Please enter a number.")
     
     def run_quiz(self):
-        """Run the quiz and calculate the score."""
+        # Run the quiz and calculate the score.
         print("=" * 50)
         print("Welcome to the Quiz!")
         print("=" * 50)
         
-        for i, question_data in enumerate(self.questions):
-            user_answer = self.display_question(i, question_data)
-            correct_answer = question_data['correct']
+        for i in range(1, len(self.questions) + 1):
+            # Get a random question from the collection of questions
+            rand_i = random.randint(0, len(self.questions) - 1)      # Get a random index from the available indecies
+            current_question = self.questions.pop(rand_i)
+            #print("rand_i: " + str(rand_i))
+
+            # Display the question, then get the user's answer and the correct answer to it
+            user_answer = self.display_question(i, current_question)
+            correct_answer = current_question['correct']
             
             if user_answer == correct_answer:
                 print("✓ Correct!")
                 self.score += 1
             else:
-                print(f"✗ Incorrect. The correct answer is: {question_data['options'][correct_answer]}")
+                print(f"✗ Incorrect. The correct answer is: {current_question['options'][correct_answer]}")
         
         self.display_results()
     
@@ -67,7 +73,8 @@ class PyQuiz:
         print("=" * 50)
 
 
-# Example usage
+# The line if __name__ == "__main__": in Python checks whether the current script
+# is being run directly or imported as a module, executing the indented code only in the former case.
 if __name__ == "__main__":
     # Define your quiz questions
     quiz_questions = [
